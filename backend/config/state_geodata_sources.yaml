@@ -1,0 +1,200 @@
+# State geodata sources configuration for German federal states.
+# Edit this file to add real WMS/WMTS/WCS endpoints.
+# ──────────────────────────────────────────────────────────────────────────────
+
+states:
+
+  schleswig_holstein:
+    name: "Schleswig-Holstein"
+    orthophoto:
+      type: "wms"
+      url: "https://service.gdi-sh.de/WMS_SH_DOP"
+      layers: ["sh_dop"]
+      crs: "EPSG:25832"
+      max_width: 4096
+      max_height: 4096
+      format: "image/png"
+      attribution: "© GeoBasis-DE/LVermGeo SH"
+    elevation:
+      type: "wcs"
+      url: "https://service.gdi-sh.de/WCS_SH_DGM1"
+      coverage: "dgm1"
+      crs: "EPSG:25832"
+      resolution_m: 1.0
+      attribution: "© GeoBasis-DE/LVermGeo SH"
+      warning: ""
+    fallback_priority: 1
+
+  niedersachsen:
+    name: "Niedersachsen"
+    orthophoto:
+      type: "wms"
+      url: "https://www.geobasisdaten.niedersachsen.de/doorman/noauth/wms_ni_dop"
+      layers: ["ni_dop20"]
+      crs: "EPSG:25832"
+      max_width: 4096
+      max_height: 4096
+      format: "image/png"
+      attribution: "© LGLN Niedersachsen"
+    elevation:
+      type: "wcs"
+      url: "https://www.geobasisdaten.niedersachsen.de/doorman/noauth/wcs_ni_dgm1"
+      coverage: "dgm1"
+      crs: "EPSG:25832"
+      resolution_m: 1.0
+      attribution: "© LGLN Niedersachsen"
+      warning: ""
+    fallback_priority: 2
+
+  mecklenburg_vorpommern:
+    name: "Mecklenburg-Vorpommern"
+    orthophoto:
+      type: "wms"
+      url: "https://www.geodaten-mv.de/dienste/adv_dop"
+      layers: ["mv_dop"]
+      crs: "EPSG:25833"
+      max_width: 4096
+      max_height: 4096
+      format: "image/png"
+      attribution: "© LAiV M-V"
+    elevation:
+      type: "wcs"
+      url: "https://www.geodaten-mv.de/dienste/dgm_wcs"
+      coverage: "dgm1"
+      crs: "EPSG:25833"
+      resolution_m: 1.0
+      attribution: "© LAiV M-V"
+      warning: ""
+    fallback_priority: 3
+
+  brandenburg:
+    name: "Brandenburg"
+    orthophoto:
+      type: "wms"
+      url: "https://isk.geobasis-bb.de/mapproxy/dop20c/service/wms"
+      layers: ["dop20c"]
+      crs: "EPSG:25833"
+      max_width: 4096
+      max_height: 4096
+      format: "image/png"
+      attribution: "© GeoBasis-DE/LGB, dl-de/by-2-0"
+    elevation:
+      type: "wcs"
+      url: "https://isk.geobasis-bb.de/mapproxy/dgm_wcs/service"
+      coverage: "dgm1"
+      crs: "EPSG:25833"
+      resolution_m: 1.0
+      attribution: "© GeoBasis-DE/LGB"
+      warning: ""
+    fallback_priority: 4
+
+  sachsen_anhalt:
+    name: "Sachsen-Anhalt"
+    orthophoto:
+      type: "wms"
+      url: "https://www.geodatenportal.sachsen-anhalt.de/wms_st_dop"
+      layers: ["st_dop20"]
+      crs: "EPSG:25832"
+      max_width: 4096
+      max_height: 4096
+      format: "image/png"
+      attribution: "© GeoBasis-DE/LVermGeo LSA, dl-de/by-2-0"
+    elevation:
+      type: "wcs"
+      url: "https://www.geodatenportal.sachsen-anhalt.de/wcs_st_dgm"
+      coverage: "dgm1"
+      crs: "EPSG:25832"
+      resolution_m: 1.0
+      attribution: "© GeoBasis-DE/LVermGeo LSA"
+      warning: ""
+    fallback_priority: 5
+
+  bayern:
+    name: "Bayern"
+    orthophoto:
+      type: "wms"
+      url: "https://geoservices.bayern.de/wms/v2/ogc_dop200_oa"
+      layers: ["by_dop200"]
+      crs: "EPSG:25832"
+      max_width: 4096
+      max_height: 4096
+      format: "image/png"
+      attribution: "© Bayerische Vermessungsverwaltung"
+    elevation:
+      type: "wcs"
+      url: "https://geoservices.bayern.de/wcs/v2/ogc_dgm1_oa"
+      coverage: "dgm1"
+      crs: "EPSG:25832"
+      resolution_m: 1.0
+      attribution: "© Bayerische Vermessungsverwaltung"
+      warning: ""
+    fallback_priority: 6
+
+  nrw:
+    name: "Nordrhein-Westfalen"
+    orthophoto:
+      type: "wms"
+      url: "https://www.wms.nrw.de/geobasis/wms_nw_dop"
+      layers: ["nw_dop_rgb"]
+      crs: "EPSG:25832"
+      max_width: 4096
+      max_height: 4096
+      format: "image/png"
+      attribution: "© Geobasis NRW, dl-de/zero-2-0"
+    elevation:
+      type: "wcs"
+      url: "https://www.wcs.nrw.de/geobasis/wcs_nw_dgm"
+      coverage: "nw_dgm1"
+      crs: "EPSG:25832"
+      resolution_m: 1.0
+      attribution: "© Geobasis NRW"
+      warning: ""
+    fallback_priority: 7
+
+  baden_wuerttemberg:
+    name: "Baden-Württemberg"
+    orthophoto:
+      type: "wms"
+      url: "https://owsproxy.lgl-bw.de/owsproxy/ows/WMS_LGL-BW_ATKIS_DOP"
+      layers: ["DOP"]
+      crs: "EPSG:25832"
+      max_width: 4096
+      max_height: 4096
+      format: "image/png"
+      attribution: "© LGL Baden-Württemberg, www.lgl-bw.de"
+    elevation:
+      type: "wcs"
+      url: "https://owsproxy.lgl-bw.de/owsproxy/ows/WCS_LGL-BW_ATKIS_DGM"
+      coverage: "dgm1"
+      crs: "EPSG:25832"
+      resolution_m: 1.0
+      attribution: "© LGL Baden-Württemberg"
+      warning: ""
+    fallback_priority: 8
+
+# ── Fallback: Copernicus DEM + local SRTM ──────────────────────────────────
+
+fallback:
+  name: "Fallback (Copernicus DEM GLO-30 / SRTM)"
+  elevation:
+    type: "local_file"
+    url: ""
+    coverage: ""
+    crs: "EPSG:4326"
+    resolution_m: 30.0
+    attribution: "© Copernicus DEM GLO-30 / NASA SRTM"
+    warning: >
+      This is a Digital Surface Model (DSM) at ~30 m resolution.
+      Not equivalent to a high-resolution DGM terrain model.
+      Results should be treated with caution.
+
+# Local SRTM raster directory (Windows path)
+srtm_local_dir: "C:\\Users\\agudewill\\Downloads\\rasters_SRTMGL1"
+
+# ── Default settings ────────────────────────────────────────────────────────
+
+defaults:
+  buffer_m: 2000
+  project_crs: "EPSG:25832"
+  max_wms_tile_px: 2048
+  cache_dir: "./cache"
