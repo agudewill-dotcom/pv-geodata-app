@@ -72,7 +72,7 @@ export default function PhotomontagePage({ photoPoints }: Props) {
     );
   }
 
-  const photoUrl = `/api/photos/${activePhoto.filename}/view`;
+  const photoUrl = `${import.meta.env.VITE_API_URL || '/api'}/photos/${activePhoto.filename}/view`;
 
   return (
     <div className="flex-1 flex overflow-hidden">
