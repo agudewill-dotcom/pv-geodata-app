@@ -93,6 +93,32 @@ async def global_exception_handler(request: Request, exc: Exception):
 async def health():
     return {"status": "ok", "service": "pv-geodata-api"}
 
+# ── Frontend SPA Mounting ─────────────────────────────────────────────────────
+
+import os
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
+frontend_dist = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "frontend", "dist"))
+if os.path.exists(frontend_dist):
+    # Mount assets folder explicitly so it doesn't fall through to the SPA catch-all
+    assets_dir = os.path.join(frontend_dist, "assets")
+    if os.path.exists(assets_dir):
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
+        
+    @app.get("/{full_path:path}")
+    async def serve_frontend(full_path: str):
+        # Prevent accessing parent directories
+        if ".." in full_path:
+            return JSONResponse(status_code=403, content={"detail": "Forbidden"})
+            
+        file_path = os.path.join(frontend_dist, full_path)
+        if full_path and os.path.exists(file_path) and os.path.isfile(file_path):
+            return FileResponse(file_path)
+            
+        # Fallback to index.html for React Router
+        return FileResponse(os.path.join(frontend_dist, "index.html"))
+
 
 # ── Run ───────────────────────────────────────────────────────────────────────
 
